@@ -1,35 +1,30 @@
 {
-  "lastUpdate": "2026-11-28T23:23:08.564Z",
-  "total": "164 hrs 44 mins",
-  "daily_average": "3 hrs 29 mins",
+  "lastUpdate": "2026-11-29T05:44:28.388Z",
+  "total": "157 hrs 39 mins",
+  "daily_average": "3 hrs 25 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 84233.195,
-      "total_text": "23h 23m",
-      "days_active": 6
+      "total_seconds": 83811.42199999999,
+      "total_text": "23h 16m",
+      "days_active": 5
     },
     "last_30_days": {
-      "total_seconds": 383899.14399999985,
-      "total_text": "106h 38m",
-      "days_active": 27
+      "total_seconds": 365957.5799999999,
+      "total_text": "101h 39m",
+      "days_active": 26
     },
     "last_365_days": {
-      "total_seconds": 4626801.7,
-      "total_text": "1285h 13m",
+      "total_seconds": 4627375.516,
+      "total_text": "1285h 22m",
       "days_active": 261
     },
     "all_time": {
-      "total_seconds": 4626801.7,
-      "total_text": "1285h 13m",
+      "total_seconds": 4627375.516,
+      "total_text": "1285h 22m",
       "days_active": 261
     }
   },
   "weekly": [
-    {
-      "date": "2026-11-22",
-      "seconds": 995.589,
-      "text": "16 mins"
-    },
     {
       "date": "2026-11-23",
       "seconds": 18806.578,
@@ -52,11 +47,16 @@
     },
     {
       "date": "2026-11-27",
-      "seconds": 9606.024,
-      "text": "2 hrs 40 mins"
+      "seconds": 10179.84,
+      "text": "2 hrs 49 mins"
     },
     {
       "date": "2026-11-28",
+      "seconds": 0,
+      "text": "0 secs"
+    },
+    {
+      "date": "2026-11-29",
       "seconds": 0,
       "text": "0 secs"
     }
@@ -1152,10 +1152,14 @@
     },
     {
       "date": "2026-11-27",
-      "seconds": 9606.024
+      "seconds": 10179.84
     },
     {
       "date": "2026-11-28",
+      "seconds": 0
+    },
+    {
+      "date": "2026-11-29",
       "seconds": 0
     }
   ],
@@ -3631,12 +3635,15 @@
     },
     "2026-11-27": {
       "Markdown": 4985.36,
-      "Other": 3436.232,
+      "Other": 4010.048,
       "Java": 855.681,
       "SQL": 287.565,
       "Git Config": 41.186,
       "HTML": 0
     },
-    "2026-11-28": {}
+    "2026-11-28": {},
+    "2026-11-29": {
+      "Git Config": 0
+    }
   }
 }
