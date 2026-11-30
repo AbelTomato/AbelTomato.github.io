@@ -1,35 +1,30 @@
 {
-  "lastUpdate": "2026-11-29T23:42:54.150Z",
-  "total": "157 hrs 39 mins",
-  "daily_average": "3 hrs 25 mins",
+  "lastUpdate": "2026-11-30T06:20:27.534Z",
+  "total": "151 hrs 11 mins",
+  "daily_average": "3 hrs 14 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 83811.42199999999,
-      "total_text": "23h 16m",
+      "total_seconds": 73845.944,
+      "total_text": "20h 30m",
       "days_active": 5
     },
     "last_30_days": {
-      "total_seconds": 365957.5799999999,
-      "total_text": "101h 39m",
+      "total_seconds": 362925.9109999999,
+      "total_text": "100h 48m",
       "days_active": 26
     },
     "last_365_days": {
-      "total_seconds": 4627375.516,
-      "total_text": "1285h 22m",
-      "days_active": 261
+      "total_seconds": 4636216.616,
+      "total_text": "1287h 50m",
+      "days_active": 262
     },
     "all_time": {
-      "total_seconds": 4627375.516,
-      "total_text": "1285h 22m",
-      "days_active": 261
+      "total_seconds": 4636216.616,
+      "total_text": "1287h 50m",
+      "days_active": 262
     }
   },
   "weekly": [
-    {
-      "date": "2026-11-23",
-      "seconds": 18806.578,
-      "text": "5 hrs 13 mins"
-    },
     {
       "date": "2026-11-24",
       "seconds": 13395.769,
@@ -47,8 +42,8 @@
     },
     {
       "date": "2026-11-27",
-      "seconds": 10179.84,
-      "text": "2 hrs 49 mins"
+      "seconds": 15898.49,
+      "text": "4 hrs 24 mins"
     },
     {
       "date": "2026-11-28",
@@ -59,6 +54,11 @@
       "date": "2026-11-29",
       "seconds": 0,
       "text": "0 secs"
+    },
+    {
+      "date": "2026-11-30",
+      "seconds": 3122.45,
+      "text": "52 mins"
     }
   ],
   "heatmap": [
@@ -1152,7 +1152,7 @@
     },
     {
       "date": "2026-11-27",
-      "seconds": 10179.84
+      "seconds": 15898.49
     },
     {
       "date": "2026-11-28",
@@ -1161,12 +1161,16 @@
     {
       "date": "2026-11-29",
       "seconds": 0
+    },
+    {
+      "date": "2026-11-30",
+      "seconds": 3122.45
     }
   ],
   "languages": [
     {
       "name": "Markdown",
-      "total_seconds": 1558786.311489001
+      "total_seconds": 1560577.6174890008
     },
     {
       "name": "Python",
@@ -1190,15 +1194,15 @@
     },
     {
       "name": "JSON",
-      "total_seconds": 104312.28806799998
+      "total_seconds": 104397.27906799997
     },
     {
       "name": "Java",
-      "total_seconds": 98053.83499999999
+      "total_seconds": 103065.51599999999
     },
     {
       "name": "SQL",
-      "total_seconds": 37996.416
+      "total_seconds": 38552.543
     },
     {
       "name": "Bash",
@@ -1222,7 +1226,7 @@
     },
     {
       "name": "YAML",
-      "total_seconds": 22014.126
+      "total_seconds": 22211.729
     },
     {
       "name": "Rust",
@@ -1266,7 +1270,7 @@
     },
     {
       "name": "Java Properties",
-      "total_seconds": 6895.1720000000005
+      "total_seconds": 6965.912
     },
     {
       "name": "INI",
@@ -1282,7 +1286,7 @@
     },
     {
       "name": "XML",
-      "total_seconds": 2070.5040000000004
+      "total_seconds": 2110.9870000000005
     },
     {
       "name": "TSConfig",
@@ -3634,17 +3638,27 @@
       "Java": 24.199
     },
     "2026-11-27": {
-      "Markdown": 4985.36,
+      "Markdown": 6457.907,
+      "Java": 4349.443,
       "Other": 4010.048,
-      "Java": 855.681,
-      "SQL": 287.565,
+      "SQL": 843.692,
+      "JSON": 84.991,
+      "Java Properties": 70.74,
       "Git Config": 41.186,
+      "XML": 40.483,
       "HTML": 0
     },
     "2026-11-28": {},
     "2026-11-29": {
       "Git Config": 0,
       "Markdown": 0
+    },
+    "2026-11-30": {
+      "Java": 1517.919,
+      "Other": 1088.169,
+      "Markdown": 318.759,
+      "YAML": 197.603,
+      "SQL": 0
     }
   }
 }
