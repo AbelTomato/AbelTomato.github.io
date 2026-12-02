@@ -2,11 +2,11 @@
   "userProfileQuestionProgress": {
     "numAcceptedQuestions": [
       {
-        "count": 171,
+        "count": 170,
         "difficulty": "EASY"
       },
       {
-        "count": 182,
+        "count": 183,
         "difficulty": "MEDIUM"
       },
       {
@@ -38,7 +38,7 @@
         "difficulty": "MEDIUM"
       },
       {
-        "count": 1008,
+        "count": 1009,
         "difficulty": "HARD"
       }
     ]
