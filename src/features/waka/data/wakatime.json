@@ -1,35 +1,30 @@
 {
-  "lastUpdate": "2026-12-10T13:06:35.259Z",
-  "total": "157 hrs 40 mins",
-  "daily_average": "3 hrs 29 mins",
+  "lastUpdate": "2026-12-11T03:47:35.151Z",
+  "total": "156 hrs 27 mins",
+  "daily_average": "3 hrs 27 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 115603.068,
-      "total_text": "32h 6m",
+      "total_seconds": 89953.65899999999,
+      "total_text": "24h 59m",
       "days_active": 6
     },
     "last_30_days": {
-      "total_seconds": 429861.205,
-      "total_text": "119h 24m",
+      "total_seconds": 430012.01300000004,
+      "total_text": "119h 26m",
       "days_active": 26
     },
     "last_365_days": {
-      "total_seconds": 4840923.22,
-      "total_text": "1344h 42m",
-      "days_active": 271
+      "total_seconds": 4842857.829,
+      "total_text": "1345h 14m",
+      "days_active": 272
     },
     "all_time": {
-      "total_seconds": 4840923.22,
-      "total_text": "1344h 42m",
-      "days_active": 271
+      "total_seconds": 4842857.829,
+      "total_text": "1345h 14m",
+      "days_active": 272
     }
   },
   "weekly": [
-    {
-      "date": "2026-12-04",
-      "seconds": 27584.018,
-      "text": "7 hrs 39 mins"
-    },
     {
       "date": "2026-12-05",
       "seconds": 4523.785,
@@ -59,6 +54,11 @@
       "date": "2026-12-10",
       "seconds": 17899.878,
       "text": "4 hrs 58 mins"
+    },
+    {
+      "date": "2026-12-11",
+      "seconds": 1934.609,
+      "text": "32 mins"
     }
   ],
   "heatmap": [
@@ -1205,12 +1205,16 @@
     {
       "date": "2026-12-10",
       "seconds": 17899.878
+    },
+    {
+      "date": "2026-12-11",
+      "seconds": 1934.609
     }
   ],
   "languages": [
     {
       "name": "Markdown",
-      "total_seconds": 1663925.0274890007
+      "total_seconds": 1664354.1014890007
     },
     {
       "name": "Python",
@@ -1222,7 +1226,7 @@
     },
     {
       "name": "TypeScript",
-      "total_seconds": 336838.8370000002
+      "total_seconds": 337469.44800000015
     },
     {
       "name": "JavaScript",
@@ -1234,7 +1238,7 @@
     },
     {
       "name": "Java",
-      "total_seconds": 128001.43399999998
+      "total_seconds": 128164.48599999998
     },
     {
       "name": "JSON",
@@ -3787,6 +3791,12 @@
       "Java": 303.442,
       "JSON": 25.888,
       "Java Properties": 6.04
+    },
+    "2026-12-11": {
+      "Other": 711.872,
+      "TypeScript": 630.611,
+      "Markdown": 429.074,
+      "Java": 163.052
     }
   }
 }
