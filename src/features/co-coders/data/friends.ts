@@ -35,6 +35,13 @@ export const friendsList: Friend[] = [
     cover: getImg(coverImages, "lpl"),
   },
   {
+    name: "独立寒秋",
+    description: "润走跑路宣传大使，致力于研究大模型微调等领域，我在学校最得力的内应",
+    url: "https://tiantingnote.com/",
+    avatar: getImg(avatarImages, "wys"),
+    cover: getImg(coverImages, "wys"),
+  },
+  {
     name: "Coast",
     description: "软件学社学长，绩点各种竞赛全能大佬",
     url: "https://coast23.github.io",
