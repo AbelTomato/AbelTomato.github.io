@@ -30,15 +30,15 @@
     ],
     "numUntouchedQuestions": [
       {
-        "count": 931,
+        "count": 932,
         "difficulty": "EASY"
       },
       {
-        "count": 2179,
+        "count": 2181,
         "difficulty": "MEDIUM"
       },
       {
-        "count": 1015,
+        "count": 1016,
         "difficulty": "HARD"
       }
     ]
