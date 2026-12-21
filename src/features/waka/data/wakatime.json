@@ -1,26 +1,26 @@
 {
-  "lastUpdate": "2026-12-21T04:03:08.408Z",
-  "total": "139 hrs 54 mins",
-  "daily_average": "3 hrs 16 mins",
+  "lastUpdate": "2026-12-21T14:18:19.983Z",
+  "total": "142 hrs 4 mins",
+  "daily_average": "3 hrs 19 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 72817.104,
-      "total_text": "20h 13m",
+      "total_seconds": 80659.105,
+      "total_text": "22h 24m",
       "days_active": 5
     },
     "last_30_days": {
-      "total_seconds": 373926.3410000001,
-      "total_text": "103h 52m",
+      "total_seconds": 381768.34200000006,
+      "total_text": "106h 2m",
       "days_active": 23
     },
     "last_365_days": {
-      "total_seconds": 4916494.846,
-      "total_text": "1365h 41m",
+      "total_seconds": 4924336.847,
+      "total_text": "1367h 52m",
       "days_active": 278
     },
     "all_time": {
-      "total_seconds": 4916494.846,
-      "total_text": "1365h 41m",
+      "total_seconds": 4924336.847,
+      "total_text": "1367h 52m",
       "days_active": 278
     }
   },
@@ -57,8 +57,8 @@
     },
     {
       "date": "2026-12-21",
-      "seconds": 5134.327,
-      "text": "1 hr 25 mins"
+      "seconds": 12976.328,
+      "text": "3 hrs 36 mins"
     }
   ],
   "heatmap": [
@@ -1248,13 +1248,13 @@
     },
     {
       "date": "2026-12-21",
-      "seconds": 5134.327
+      "seconds": 12976.328
     }
   ],
   "languages": [
     {
       "name": "Markdown",
-      "total_seconds": 1697864.699489001
+      "total_seconds": 1701087.912489001
     },
     {
       "name": "Python",
@@ -1266,7 +1266,7 @@
     },
     {
       "name": "TypeScript",
-      "total_seconds": 346464.3490000002
+      "total_seconds": 346848.17300000024
     },
     {
       "name": "JavaScript",
@@ -1274,7 +1274,7 @@
     },
     {
       "name": "Java",
-      "total_seconds": 135155.96199999997
+      "total_seconds": 136589.74799999996
     },
     {
       "name": "Astro",
@@ -1310,7 +1310,7 @@
     },
     {
       "name": "Rust",
-      "total_seconds": 25290.817000000003
+      "total_seconds": 25515.337000000003
     },
     {
       "name": "YAML",
@@ -1333,12 +1333,12 @@
       "total_seconds": 13911.79
     },
     {
-      "name": "CMake",
-      "total_seconds": 11300.669999999998
+      "name": "Java Properties",
+      "total_seconds": 12728.502000000002
     },
     {
-      "name": "Java Properties",
-      "total_seconds": 10866.822000000002
+      "name": "CMake",
+      "total_seconds": 11300.669999999998
     },
     {
       "name": "PowerShell",
@@ -3886,11 +3886,13 @@
       "Markdown": 0
     },
     "2026-12-21": {
-      "Markdown": 2037.816,
-      "Java Properties": 1554.492,
-      "Other": 779.671,
-      "Java": 762.348,
-      "TypeScript": 0
+      "Markdown": 5261.029,
+      "Java Properties": 3416.172,
+      "Java": 2196.134,
+      "Other": 1494.649,
+      "TypeScript": 383.824,
+      "Rust": 224.52,
+      "SQL": 0
     }
   }
 }
