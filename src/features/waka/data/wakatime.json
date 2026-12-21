@@ -1,35 +1,30 @@
 {
-  "lastUpdate": "2026-12-20T21:07:21.986Z",
-  "total": "138 hrs 58 mins",
-  "daily_average": "3 hrs 14 mins",
+  "lastUpdate": "2026-12-21T04:03:08.408Z",
+  "total": "139 hrs 54 mins",
+  "daily_average": "3 hrs 16 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 67826.254,
-      "total_text": "18h 50m",
+      "total_seconds": 72817.104,
+      "total_text": "20h 13m",
       "days_active": 5
     },
     "last_30_days": {
-      "total_seconds": 368792.0140000001,
-      "total_text": "102h 26m",
-      "days_active": 22
+      "total_seconds": 373926.3410000001,
+      "total_text": "103h 52m",
+      "days_active": 23
     },
     "last_365_days": {
-      "total_seconds": 4911360.519,
-      "total_text": "1364h 16m",
-      "days_active": 277
+      "total_seconds": 4916494.846,
+      "total_text": "1365h 41m",
+      "days_active": 278
     },
     "all_time": {
-      "total_seconds": 4911360.519,
-      "total_text": "1364h 16m",
-      "days_active": 277
+      "total_seconds": 4916494.846,
+      "total_text": "1365h 41m",
+      "days_active": 278
     }
   },
   "weekly": [
-    {
-      "date": "2026-12-14",
-      "seconds": 143.477,
-      "text": "2 mins"
-    },
     {
       "date": "2026-12-15",
       "seconds": 20220.881,
@@ -59,6 +54,11 @@
       "date": "2026-12-20",
       "seconds": 0,
       "text": "0 secs"
+    },
+    {
+      "date": "2026-12-21",
+      "seconds": 5134.327,
+      "text": "1 hr 25 mins"
     }
   ],
   "heatmap": [
@@ -1245,12 +1245,16 @@
     {
       "date": "2026-12-20",
       "seconds": 0
+    },
+    {
+      "date": "2026-12-21",
+      "seconds": 5134.327
     }
   ],
   "languages": [
     {
       "name": "Markdown",
-      "total_seconds": 1695826.8834890008
+      "total_seconds": 1697864.699489001
     },
     {
       "name": "Python",
@@ -1270,7 +1274,7 @@
     },
     {
       "name": "Java",
-      "total_seconds": 134393.61399999997
+      "total_seconds": 135155.96199999997
     },
     {
       "name": "Astro",
@@ -1334,7 +1338,7 @@
     },
     {
       "name": "Java Properties",
-      "total_seconds": 9312.330000000002
+      "total_seconds": 10866.822000000002
     },
     {
       "name": "PowerShell",
@@ -3880,6 +3884,13 @@
     },
     "2026-12-20": {
       "Markdown": 0
+    },
+    "2026-12-21": {
+      "Markdown": 2037.816,
+      "Java Properties": 1554.492,
+      "Other": 779.671,
+      "Java": 762.348,
+      "TypeScript": 0
     }
   }
 }
