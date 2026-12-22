@@ -1,27 +1,27 @@
 {
-  "lastUpdate": "2026-12-22T00:04:04.264Z",
-  "total": "136 hrs 10 mins",
-  "daily_average": "3 hrs 22 mins",
+  "lastUpdate": "2026-12-22T13:31:20.055Z",
+  "total": "140 hrs 20 mins",
+  "daily_average": "3 hrs 21 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 60438.224,
-      "total_text": "16h 47m",
-      "days_active": 4
+      "total_seconds": 75406.195,
+      "total_text": "20h 56m",
+      "days_active": 5
     },
     "last_30_days": {
-      "total_seconds": 380772.753,
-      "total_text": "105h 46m",
-      "days_active": 22
+      "total_seconds": 395740.72400000005,
+      "total_text": "109h 55m",
+      "days_active": 23
     },
     "last_365_days": {
-      "total_seconds": 4924336.847,
-      "total_text": "1367h 52m",
-      "days_active": 278
+      "total_seconds": 4939304.818,
+      "total_text": "1372h 1m",
+      "days_active": 279
     },
     "all_time": {
-      "total_seconds": 4924336.847,
-      "total_text": "1367h 52m",
-      "days_active": 278
+      "total_seconds": 4939304.818,
+      "total_text": "1372h 1m",
+      "days_active": 279
     }
   },
   "weekly": [
@@ -57,8 +57,8 @@
     },
     {
       "date": "2026-12-22",
-      "seconds": 0,
-      "text": "0 secs"
+      "seconds": 14967.971,
+      "text": "4 hrs 9 mins"
     }
   ],
   "heatmap": [
@@ -1252,13 +1252,13 @@
     },
     {
       "date": "2026-12-22",
-      "seconds": 0
+      "seconds": 14967.971
     }
   ],
   "languages": [
     {
       "name": "Markdown",
-      "total_seconds": 1701087.912489001
+      "total_seconds": 1708675.906489001
     },
     {
       "name": "Python",
@@ -1274,11 +1274,11 @@
     },
     {
       "name": "JavaScript",
-      "total_seconds": 271193.5030000001
+      "total_seconds": 271281.5550000001
     },
     {
       "name": "Java",
-      "total_seconds": 136589.74799999996
+      "total_seconds": 138981.62199999997
     },
     {
       "name": "Astro",
@@ -1286,7 +1286,7 @@
     },
     {
       "name": "JSON",
-      "total_seconds": 109746.095068
+      "total_seconds": 109802.981068
     },
     {
       "name": "SQL",
@@ -1314,7 +1314,7 @@
     },
     {
       "name": "Rust",
-      "total_seconds": 25515.337000000003
+      "total_seconds": 26566.794
     },
     {
       "name": "YAML",
@@ -3898,6 +3898,14 @@
       "Rust": 224.52,
       "SQL": 0
     },
-    "2026-12-22": {}
+    "2026-12-22": {
+      "Markdown": 7587.994,
+      "Other": 3791.708,
+      "Java": 2391.874,
+      "Rust": 1051.457,
+      "JavaScript": 88.052,
+      "JSON": 56.886,
+      "SQL": 0
+    }
   }
 }
