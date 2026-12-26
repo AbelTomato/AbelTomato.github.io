@@ -1,7 +1,7 @@
 {
-  "lastUpdate": "2026-12-25T22:29:51.902Z",
-  "total": "139 hrs 38 mins",
-  "daily_average": "3 hrs 29 mins",
+  "lastUpdate": "2026-12-26T04:41:25.685Z",
+  "total": "131 hrs 13 mins",
+  "daily_average": "3 hrs 22 mins",
   "stats": {
     "last_7_days": {
       "total_seconds": 59399.062999999995,
@@ -9,9 +9,9 @@
       "days_active": 4
     },
     "last_30_days": {
-      "total_seconds": 372327.22,
-      "total_text": "103h 25m",
-      "days_active": 22
+      "total_seconds": 353563.906,
+      "total_text": "98h 12m",
+      "days_active": 21
     },
     "last_365_days": {
       "total_seconds": 4970759.582,
@@ -25,11 +25,6 @@
     }
   },
   "weekly": [
-    {
-      "date": "2026-12-19",
-      "seconds": 0,
-      "text": "0 secs"
-    },
     {
       "date": "2026-12-20",
       "seconds": 0,
@@ -57,6 +52,11 @@
     },
     {
       "date": "2026-12-25",
+      "seconds": 0,
+      "text": "0 secs"
+    },
+    {
+      "date": "2026-12-26",
       "seconds": 0,
       "text": "0 secs"
     }
@@ -1264,6 +1264,10 @@
     },
     {
       "date": "2026-12-25",
+      "seconds": 0
+    },
+    {
+      "date": "2026-12-26",
       "seconds": 0
     }
   ],
@@ -3936,6 +3940,7 @@
       "Markdown": 339.687,
       "Java": 167.924
     },
-    "2026-12-25": {}
+    "2026-12-25": {},
+    "2026-12-26": {}
   }
 }
