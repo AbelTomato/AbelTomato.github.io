@@ -5,6 +5,7 @@ const ALLAY_IMAGE_PATH = "/image/allay/乐魂动态.webp";
 
 export default function FloatingAllay() {
   const constraintsRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const x = useMotionValue(0);
@@ -13,20 +14,23 @@ export default function FloatingAllay() {
   const handleClick = () => {
     if (isDragging) return;
 
+    const el = buttonRef.current;
+    if (!el) return;
+
     const distance = 80 + Math.random() * 80;
     const angle = Math.random() * Math.PI * 2;
-    const maxX = 64;
-    const maxY = 48;
-    const minX = -(window.innerWidth - 144);
-    const minY = -(window.innerHeight - 144);
-    const targetX = Math.min(
-      maxX,
-      Math.max(minX, x.get() + Math.cos(angle) * distance),
-    );
-    const targetY = Math.min(
-      maxY,
-      Math.max(minY, y.get() + Math.sin(angle) * distance),
-    );
+    // 用实际渲染尺寸计算可移动范围，避免字号缩放 / 响应式尺寸变化后跳出视口
+    const rect = el.getBoundingClientRect();
+    const margin = 12;
+    const baseLeft = rect.left - x.get();
+    const baseTop = rect.top - y.get();
+    const minX = margin - baseLeft;
+    const maxX = window.innerWidth - margin - rect.width - baseLeft;
+    const minY = margin - baseTop;
+    const maxY = window.innerHeight - margin - rect.height - baseTop;
+
+    const targetX = Math.min(maxX, Math.max(minX, x.get() + Math.cos(angle) * distance));
+    const targetY = Math.min(maxY, Math.max(minY, y.get() + Math.sin(angle) * distance));
 
     animate(x, targetX, { duration: 0.55, ease: "easeOut" });
     animate(y, targetY, { duration: 0.55, ease: "easeOut" });
@@ -39,6 +43,7 @@ export default function FloatingAllay() {
       className="pointer-events-none fixed inset-0 z-[60]"
     >
       <motion.button
+        ref={buttonRef}
         type="button"
         drag
         dragConstraints={constraintsRef}
@@ -49,7 +54,7 @@ export default function FloatingAllay() {
         onDragStart={() => setIsDragging(true)}
         onDragEnd={() => window.setTimeout(() => setIsDragging(false), 80)}
         onClick={handleClick}
-        className="pointer-events-auto absolute bottom-6 right-24 block touch-none cursor-grab select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:bottom-8 sm:right-28"
+        className="pointer-events-auto absolute bottom-6 left-6 block touch-none cursor-grab select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:bottom-8 sm:left-8"
         aria-label="小乐魂，点击互动，拖拽移动"
       >
         <motion.span

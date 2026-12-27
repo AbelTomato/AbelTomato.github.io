@@ -10,18 +10,26 @@ const { title, description } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-10 xl:px-12 2xl:grid 2xl:grid-cols-12 2xl:gap-10 2xl:px-16">
-    <aside class="hidden 2xl:col-span-2 2xl:block">
+  {/*
+    侧栏轨道使用 clamp(rem, vw, rem)：
+    - 下限 / 上限用 rem，随根字号（字号设置）等比缩放，侧栏卡片永远不会被挤到溢出；
+    - 中间用 vw，常规宽屏下按视口适度加宽；
+    - 上限 24rem 与侧栏卡片 max-w-sm 对齐，超宽屏下卡片仍能撑满轨道。
+  */}
+  <div
+    class="w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-10 xl:px-12 2xl:grid 2xl:grid-cols-[clamp(19rem,15vw,24rem)_minmax(0,1fr)_clamp(19rem,15vw,24rem)] 2xl:gap-10 2xl:px-16"
+  >
+    <aside class="hidden 2xl:block">
       <div class="sticky top-20 space-y-6">
         <slot name="left-sidebar" />
       </div>
     </aside>
 
-    <div class="col-span-full min-w-0 space-y-8 2xl:col-span-8">
+    <div class="min-w-0 space-y-8">
       <slot />
     </div>
 
-    <aside class="hidden 2xl:col-span-2 2xl:block">
+    <aside class="hidden 2xl:block">
       <div class="sticky top-20 space-y-6">
         <slot name="right-sidebar" />
       </div>

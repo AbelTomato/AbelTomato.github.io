@@ -50,7 +50,7 @@ export const SiteStatsCard: React.FC<SiteStatsCardProps> = ({
 
       <div className="mb-6 grid min-w-0 grid-cols-3 gap-2 text-center">
         <div className="flex min-w-0 flex-col">
-          <span className="min-w-0 max-w-full break-all text-2xl font-bold text-zinc-800 dark:text-zinc-100">
+          <span className="min-w-0 max-w-full break-all text-[clamp(16px,1.05vw,21px)] leading-tight font-bold text-zinc-800 dark:text-zinc-100">
             {articleCount}
           </span>
           <span className="mt-1 min-w-0 max-w-full break-words text-xs text-zinc-400">
@@ -58,7 +58,7 @@ export const SiteStatsCard: React.FC<SiteStatsCardProps> = ({
           </span>
         </div>
         <div className="flex min-w-0 flex-col border-x border-zinc-100 dark:border-zinc-800">
-          <span className="min-w-0 max-w-full break-all text-2xl font-bold text-zinc-800 dark:text-zinc-100">
+          <span className="min-w-0 max-w-full break-all text-[clamp(16px,1.05vw,21px)] leading-tight font-bold text-zinc-800 dark:text-zinc-100">
             {tagCount}
           </span>
           <span className="mt-1 min-w-0 max-w-full break-words text-xs text-zinc-400">
@@ -66,7 +66,7 @@ export const SiteStatsCard: React.FC<SiteStatsCardProps> = ({
           </span>
         </div>
         <div className="flex min-w-0 flex-col">
-          <span className="min-w-0 max-w-full whitespace-nowrap text-2xl font-bold text-zinc-800 dark:text-zinc-100">
+          <span className="min-w-0 max-w-full whitespace-nowrap text-[clamp(16px,1.05vw,21px)] leading-tight font-bold text-zinc-800 dark:text-zinc-100">
             {displayedWordCount}
           </span>
           <span className="mt-1 min-w-0 max-w-full break-words text-xs text-zinc-400">
