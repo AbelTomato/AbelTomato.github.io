@@ -26,3 +26,10 @@ pnpm-debug.log*
 AI-suggestions.md
 
 .clinerules
+
+# Windows / WSL alternate data stream metadata
+*Zone.Identifier
+
+# stray shim directory created when an env var was not expanded
+${APPDATA}*/
+
