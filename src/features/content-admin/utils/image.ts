@@ -40,6 +40,25 @@ export function isSupportedImageFile(file: { type?: string; name?: string }): bo
   return resolveImageType(file) !== null;
 }
 
+export interface ImageFilePartition {
+  accepted: File[];
+  rejected: File[];
+}
+
+/** 把拖拽/粘贴/选择得到的文件列表分成支持的图片与不支持的文件 */
+export function partitionImageFiles(files: Iterable<File>): ImageFilePartition {
+  const accepted: File[] = [];
+  const rejected: File[] = [];
+  for (const file of files) {
+    if (isSupportedImageFile(file)) {
+      accepted.push(file);
+    } else {
+      rejected.push(file);
+    }
+  }
+  return { accepted, rejected };
+}
+
 export function getExtensionForType(type: AllowedImageType): string {
   switch (type) {
     case "image/png":

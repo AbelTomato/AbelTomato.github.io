@@ -7,6 +7,7 @@ import {
   calculateTargetSize,
   getOutputImageType,
   isSupportedImageFile,
+  partitionImageFiles,
   prepareImageForUpload,
   replaceExtension,
   resolveImageType,
@@ -80,6 +81,18 @@ describe("图片类型与文件名", () => {
     expect(resolveImageType({ name: "notes.txt" })).toBeNull();
     expect(isSupportedImageFile({ type: "", name: "a.png" })).toBe(true);
     expect(isSupportedImageFile({ type: "application/pdf" })).toBe(false);
+  });
+
+  it("拆分拖拽/粘贴得到的图片与不支持的文件", () => {
+    const png = new File(["a"], "a.png", { type: "image/png" });
+    const txt = new File(["b"], "b.txt", { type: "text/plain" });
+    const gif = new File(["c"], "c.gif", { type: "image/gif" });
+
+    const result = partitionImageFiles([png, txt, gif]);
+
+    expect(result.accepted).toEqual([png, gif]);
+    expect(result.rejected).toEqual([txt]);
+    expect(partitionImageFiles([])).toEqual({ accepted: [], rejected: [] });
   });
 
   it("替换扩展名并去掉路径", () => {

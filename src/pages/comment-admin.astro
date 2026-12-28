@@ -5,9 +5,17 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 
 <BaseLayout title="评论管理" description="管理待审核的博客评论">
   <main class="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold tracking-tight">评论管理</h1>
-      <p class="mt-2 text-sm text-muted-foreground">审核、发布或删除博客评论</p>
+    <div class="mb-8 flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">评论管理</h1>
+        <p class="mt-2 text-sm text-muted-foreground">审核、发布或删除博客评论</p>
+      </div>
+      <a
+        href="/content-admin"
+        class="inline-flex h-8 items-center rounded-lg border px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      >
+        文章管理
+      </a>
     </div>
     <CommentAdmin client:load />
   </main>
