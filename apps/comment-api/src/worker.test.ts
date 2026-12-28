@@ -132,6 +132,26 @@ describe("worker", () => {
     );
   });
 
+  it("passes the custom GitHub API base URL when configured", async () => {
+    loadConfigMock.mockReturnValue(
+      baseConfig({
+        githubToken: "github-token",
+        githubRepo: "AbelTomato/AbelTomato.github.io",
+        githubApiBaseUrl: "http://127.0.0.1:4010",
+      }),
+    );
+    const worker = await import("./worker");
+
+    await worker.default.fetch(new Request("https://example.com/one"), {});
+
+    expect(createGithubServiceMock).toHaveBeenCalledWith({
+      token: "github-token",
+      repo: "AbelTomato/AbelTomato.github.io",
+      branch: "main",
+      apiBaseUrl: "http://127.0.0.1:4010",
+    });
+  });
+
   it("skips the content service when admin auth is not configured", async () => {
     loadConfigMock.mockReturnValue(
       baseConfig({

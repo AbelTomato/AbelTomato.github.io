@@ -21,6 +21,7 @@ interface WorkerEnv {
   GITHUB_TOKEN?: string;
   GITHUB_REPO?: string;
   GITHUB_BRANCH?: string;
+  GITHUB_API_BASE_URL?: string;
   CONTENT_BASE?: string;
   HYPERDRIVE?: {
     connectionString: string;
@@ -42,6 +43,7 @@ function getApp(env: WorkerEnv) {
     GITHUB_TOKEN: env.GITHUB_TOKEN,
     GITHUB_REPO: env.GITHUB_REPO,
     GITHUB_BRANCH: env.GITHUB_BRANCH,
+    GITHUB_API_BASE_URL: env.GITHUB_API_BASE_URL,
     CONTENT_BASE: env.CONTENT_BASE,
   });
 
@@ -77,6 +79,7 @@ function getApp(env: WorkerEnv) {
             token: config.githubToken,
             repo: config.githubRepo,
             branch: config.githubBranch,
+            ...(config.githubApiBaseUrl ? { apiBaseUrl: config.githubApiBaseUrl } : {}),
           }),
           contentBase: config.contentBase,
           repo: config.githubRepo,

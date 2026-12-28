@@ -25,3 +25,5 @@ GITHUB_REPO=AbelTomato/AbelTomato.github.io
 GITHUB_BRANCH=main
 # 文章内容目录（相对仓库根目录，不允许绝对路径或 ..）
 CONTENT_BASE=src/content/blog
+# 仅本地联调使用：覆盖 GitHub REST API 地址（指向本地 mock 服务），生产不要配置
+# GITHUB_API_BASE_URL=http://127.0.0.1:4010

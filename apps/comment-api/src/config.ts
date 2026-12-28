@@ -40,6 +40,16 @@ const configSchema = z
     githubToken: z.string().min(1).optional(),
     githubRepo: z.string().regex(githubRepoPattern, "GITHUB_REPO must use owner/name format").optional(),
     githubBranch: z.string().trim().min(1).default("main"),
+    githubApiBaseUrl: z
+      .string()
+      .trim()
+      .url("GITHUB_API_BASE_URL must be a valid URL")
+      .transform((value) => value.replace(/\/+$/g, ""))
+      .refine(
+        (value) => value.startsWith("https://") || value.startsWith("http://"),
+        "GITHUB_API_BASE_URL must use http or https",
+      )
+      .optional(),
     contentBase: z.string().default("src/content/blog").transform(normalizeContentBase),
   })
   .superRefine((config, context) => {
@@ -95,6 +105,7 @@ export function loadConfig(env: ConfigEnv = process.env): AppConfig {
     githubToken: env.GITHUB_TOKEN,
     githubRepo: env.GITHUB_REPO,
     githubBranch: env.GITHUB_BRANCH,
+    githubApiBaseUrl: env.GITHUB_API_BASE_URL,
     contentBase: env.CONTENT_BASE,
   });
 }

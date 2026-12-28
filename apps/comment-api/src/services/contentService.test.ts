@@ -408,8 +408,8 @@ describe("contentService savePost", () => {
     expect(parsed.body).toBe("新正文");
   });
 
-  it("returns conflict when the new post directory already exists", async () => {
-    const { service } = createService(BASE_FILES);
+  it("returns conflict when the new post already exists without committing", async () => {
+    const { service, commits } = createService(BASE_FILES);
 
     await expect(
       service.savePost({
@@ -423,9 +423,32 @@ describe("contentService savePost", () => {
         body: "正文",
       }),
     ).rejects.toMatchObject({
-      kind: "conflict",
-      message: "目标文件已存在，请刷新后重试",
+      status: 409,
+      code: "CONFLICT",
+      message: "同目录下已存在同名文章，请更换 slug 或直接编辑现有文章",
     });
+    expect(commits).toHaveLength(0);
+  });
+
+  it("allows creating a post when its directory only contains uploaded assets", async () => {
+    const { service, commits } = createService({
+      ...BASE_FILES,
+      [`${CONTENT_BASE}/2026/with-assets/abc123-cover.png`]: new Uint8Array([1, 2, 3]),
+    });
+
+    const result = await service.savePost({
+      slug: "with-assets",
+      year: "2026",
+      frontmatter: {
+        title: "先传图后保存",
+        description: "摘要",
+        pubDate: "2026-12-28",
+      },
+      body: "正文",
+    });
+
+    expect(result.path).toBe(`${CONTENT_BASE}/2026/with-assets/index.md`);
+    expect(commits).toHaveLength(1);
   });
 
   it("updates an existing post with baseSha and writes back to index.mdx", async () => {

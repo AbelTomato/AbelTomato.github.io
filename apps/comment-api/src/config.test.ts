@@ -20,6 +20,7 @@ describe("loadConfig", () => {
       githubToken: undefined,
       githubRepo: undefined,
       githubBranch: "main",
+      githubApiBaseUrl: undefined,
       contentBase: "src/content/blog",
     });
   });
@@ -40,6 +41,7 @@ describe("loadConfig", () => {
         GITHUB_TOKEN: "github_pat_example",
         GITHUB_REPO: "AbelTomato/AbelTomato.github.io",
         GITHUB_BRANCH: "content-preview",
+        GITHUB_API_BASE_URL: "http://127.0.0.1:4010/api/",
         CONTENT_BASE: "./src/content/blog/",
       }),
     ).toEqual({
@@ -60,6 +62,7 @@ describe("loadConfig", () => {
       githubToken: "github_pat_example",
       githubRepo: "AbelTomato/AbelTomato.github.io",
       githubBranch: "content-preview",
+      githubApiBaseUrl: "http://127.0.0.1:4010/api",
       contentBase: "src/content/blog",
     });
   });
@@ -117,6 +120,12 @@ describe("loadConfig", () => {
         GITHUB_BRANCH: "   ",
       }),
     ).toThrow();
+  });
+
+  it("rejects an invalid github api base url", () => {
+    for (const value of ["not-a-url", "ftp://example.com", "file:///tmp/github"]) {
+      expect(() => loadConfig({ GITHUB_API_BASE_URL: value })).toThrow();
+    }
   });
 
   it("rejects an invalid database url", () => {

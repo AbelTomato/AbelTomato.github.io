@@ -36,6 +36,7 @@ const contentService =
           token: config.githubToken,
           repo: config.githubRepo,
           branch: config.githubBranch,
+          ...(config.githubApiBaseUrl ? { apiBaseUrl: config.githubApiBaseUrl } : {}),
         }),
         contentBase: config.contentBase,
         repo: config.githubRepo,

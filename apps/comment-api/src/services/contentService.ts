@@ -352,6 +352,24 @@ export function createContentService({
     }
 
     const tree = await github.getTree();
+
+    if (!isUpdate) {
+      // 目录可能已由先上传的图片创建，这里只按 index.md/index.mdx 判断文章是否已存在
+      const existingIndex = tree.find(
+        (entry) =>
+          entry.type === "blob" &&
+          (entry.path === `${target.dir}/index.md` ||
+            entry.path === `${target.dir}/index.mdx`),
+      );
+      if (existingIndex) {
+        throw createHttpError(
+          409,
+          "CONFLICT",
+          "同目录下已存在同名文章，请更换 slug 或直接编辑现有文章",
+        );
+      }
+    }
+
     const existingPosts = await buildSummaries(tree);
 
     const issues: string[] = [];
