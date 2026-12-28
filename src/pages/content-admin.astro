@@ -1,5 +1,6 @@
 ---
 import ContentAdmin from "@features/content-admin/components/ContentAdmin";
+import ToastViewport from "@components/ui/ToastViewport";
 import BaseLayout from "@layouts/BaseLayout.astro";
 ---
 
@@ -11,4 +12,5 @@ import BaseLayout from "@layouts/BaseLayout.astro";
     </div>
     <ContentAdmin client:load />
   </main>
+  <ToastViewport client:load />
 </BaseLayout>

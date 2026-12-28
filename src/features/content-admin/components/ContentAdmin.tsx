@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import toast from "react-hot-toast";
 import { LogIn, LogOut } from "lucide-react";
 
 import { useAdminAuth } from "@features/admin/useAdminAuth";
@@ -47,7 +48,10 @@ export default function ContentAdmin() {
           invalidate();
           return;
         }
-        setError(caught instanceof Error ? caught.message : "文章列表加载失败");
+        const message =
+          caught instanceof Error ? caught.message : "文章列表加载失败";
+        setError(message);
+        toast.error(message, { duration: 6000 });
       } finally {
         setLoading(false);
       }

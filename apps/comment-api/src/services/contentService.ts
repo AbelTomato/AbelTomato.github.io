@@ -170,6 +170,11 @@ export function createContentService({
       return info ? [{ entry, info }] : [];
     });
 
+    // 用 GraphQL 一次批量取回所有文章内容，避免逐文件读取耗尽 Worker 子请求额度
+    const blobTexts = await github.getBlobTexts(
+      postEntries.map(({ entry }) => entry.sha),
+    );
+
     const summaries = await mapWithConcurrency(
       postEntries,
       READ_CONCURRENCY,
@@ -181,12 +186,18 @@ export function createContentService({
           format: info.format,
         };
 
-        try {
+        let text = blobTexts.get(entry.sha) ?? null;
+        if (text === null) {
+          // GraphQL 未返回内容（如二进制 blob）时回退到单文件读取
           const file = await github.getFile(entry.path);
           if (!file) {
             return null;
           }
-          const parsed = parsePostSource(file.text, { format: info.format });
+          text = file.text;
+        }
+
+        try {
+          const parsed = parsePostSource(text, { format: info.format });
           const summary: AdminPostSummary = {
             ...base,
             title: parsed.frontmatter.title,
@@ -370,12 +381,12 @@ export function createContentService({
       }
     }
 
-    const existingPosts = await buildSummaries(tree);
-
     const issues: string[] = [];
 
     if (frontmatter.column) {
       const columns = await loadColumns();
+      // 只有填写专栏时才需要读取全部文章以校验专栏顺序
+      const existingPosts = await buildSummaries(tree);
       issues.push(
         ...validateColumnAssignment({
           column: frontmatter.column,

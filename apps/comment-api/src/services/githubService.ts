@@ -64,6 +64,12 @@ export interface GithubCommitResult {
 export interface GithubService {
   getTree(ref?: string): Promise<GithubTreeEntry[]>;
   getFile(path: string, ref?: string): Promise<GithubFile | null>;
+  /**
+   * 批量读取 blob 文本（GraphQL 单请求，按批分块）。
+   * 返回 sha -> 文本；blob 不存在或非文本时为 null。
+   * 用于避免逐文件调用 Contents API 触发 Worker 子请求上限。
+   */
+  getBlobTexts(shas: string[]): Promise<Map<string, string | null>>;
   commitChanges(input: CommitChangesInput): Promise<GithubCommitResult>;
 }
 
@@ -84,6 +90,7 @@ const GITHUB_API_VERSION = "2022-11-28";
 const DEFAULT_API_BASE_URL = "https://api.github.com";
 const DEFAULT_USER_AGENT = "abeltomato-content-admin";
 const DEFAULT_MAX_RETRIES = 3;
+const GRAPHQL_BATCH_SIZE = 50;
 const TEXT_ENCODER = new TextEncoder();
 const TEXT_DECODER = new TextDecoder();
 
@@ -386,6 +393,56 @@ export function createGithubService({
     );
   }
 
+  async function getBlobTexts(shas: string[]): Promise<Map<string, string | null>> {
+    const unique = [...new Set(shas)];
+    const result = new Map<string, string | null>();
+    if (unique.length === 0) {
+      return result;
+    }
+
+    const segments = repo.split("/");
+    const owner = segments[0];
+    const name = segments[1];
+    if (!owner || !name || segments.length !== 2) {
+      throw new GithubError("validation_failed", "仓库配置不合法，应为 owner/repo", {
+        operation: "getBlobTexts",
+      });
+    }
+
+    for (let offset = 0; offset < unique.length; offset += GRAPHQL_BATCH_SIZE) {
+      const chunk = unique.slice(offset, offset + GRAPHQL_BATCH_SIZE);
+      const selection = chunk
+        .map(
+          (sha, index) =>
+            `b${index}: object(oid: ${JSON.stringify(sha)}) { ... on Blob { oid text } }`,
+        )
+        .join("\n");
+      const query = `query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { ${selection} } }`;
+
+      const data = await requestJson<{
+        data?: { repository?: Record<string, unknown> | null };
+        errors?: unknown[];
+      }>("getBlobTexts", "/graphql", {
+        method: "POST",
+        body: { query, variables: { owner, name } },
+      });
+
+      if (Array.isArray(data.errors) && data.errors.length > 0) {
+        throw mapGraphqlErrors("getBlobTexts", data.errors);
+      }
+
+      const repository = data.data?.repository;
+      for (let index = 0; index < chunk.length; index += 1) {
+        const item = isRecord(repository) ? repository[`b${index}`] : undefined;
+        const text =
+          isRecord(item) && typeof item.text === "string" ? item.text : null;
+        result.set(chunk[index] as string, text);
+      }
+    }
+
+    return result;
+  }
+
   async function commitChanges({
     message,
     changes,
@@ -493,7 +550,37 @@ export function createGithubService({
     });
   }
 
-  return { getTree, getFile, commitChanges };
+  return { getTree, getFile, getBlobTexts, commitChanges };
+}
+
+function mapGraphqlErrors(operation: string, errors: unknown[]): GithubError {
+  const first = isRecord(errors[0]) ? errors[0] : undefined;
+  const type = typeof first?.type === "string" ? first.type : "";
+
+  if (type === "RATE_LIMITED") {
+    return new GithubError(
+      "rate_limited",
+      "GitHub API 请求频率超限，请稍后重试",
+      { operation },
+    );
+  }
+  if (type === "FORBIDDEN") {
+    return new GithubError(
+      "forbidden",
+      "GitHub 凭据权限不足，请检查 token 的 Contents 读写权限",
+      { operation },
+    );
+  }
+  if (type === "NOT_FOUND") {
+    return new GithubError(
+      "not_found",
+      "GitHub 上未找到目标资源，请检查仓库与分支配置",
+      { operation },
+    );
+  }
+  return new GithubError("unavailable", "GitHub 返回了无法解析的响应", {
+    operation,
+  });
 }
 
 function mapGithubError(operation: string, response: Response): GithubError {

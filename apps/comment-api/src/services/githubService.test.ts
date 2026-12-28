@@ -275,6 +275,104 @@ describe("githubService getFile", () => {
   });
 });
 
+describe("githubService getBlobTexts", () => {
+  it("fetches multiple blobs in one GraphQL request", async () => {
+    const { fetchImpl, calls } = createMockFetch(() =>
+      jsonResponse({
+        data: {
+          repository: {
+            b0: { oid: "sha-a", text: "内容 A" },
+            b1: { oid: "sha-b", text: null },
+            b2: null,
+          },
+        },
+      }),
+    );
+    const service = createGithubService({ ...baseOptions, fetchImpl });
+
+    const result = await service.getBlobTexts(["sha-a", "sha-b", "sha-c"]);
+
+    expect(result.get("sha-a")).toBe("内容 A");
+    expect(result.get("sha-b")).toBeNull();
+    expect(result.get("sha-c")).toBeNull();
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe("https://api.github.com/graphql");
+    expect(calls[0].method).toBe("POST");
+    expect(calls[0].headers.Authorization).toBe("Bearer github_pat_test");
+    expect(calls[0].headers["Content-Type"]).toBe("application/json");
+    expect(calls[0].body).toMatchObject({
+      variables: { owner: "AbelTomato", name: "AbelTomato.github.io" },
+    });
+    expect((calls[0].body as { query: string }).query).toContain(
+      'b0: object(oid: "sha-a")',
+    );
+    expect((calls[0].body as { query: string }).query).toContain(
+      'b1: object(oid: "sha-b")',
+    );
+  });
+
+  it("deduplicates shas, skips requests for empty input and chunks large batches", async () => {
+    const shas = Array.from({ length: 51 }, (_, index) => `sha-${index}`);
+    const { fetchImpl, calls } = createMockFetch(() =>
+      jsonResponse({ data: { repository: {} } }),
+    );
+    const service = createGithubService({ ...baseOptions, fetchImpl });
+
+    const empty = await service.getBlobTexts([]);
+    expect(empty.size).toBe(0);
+    expect(calls).toHaveLength(0);
+
+    const result = await service.getBlobTexts([...shas, "sha-0", "sha-0"]);
+    expect(calls).toHaveLength(2);
+    expect(calls.every((call) => call.path === "/graphql")).toBe(true);
+    expect(result.size).toBe(51);
+    expect(result.get("sha-50")).toBeNull();
+    const firstQuery = (calls[0].body as { query: string }).query;
+    const aliasCount = (firstQuery.match(/object\(oid:/g) ?? []).length;
+    expect(aliasCount).toBe(50);
+  });
+
+  it("maps GraphQL errors and rejects malformed repo config", async () => {
+    const rateLimited = createGithubService({
+      ...baseOptions,
+      fetchImpl: createMockFetch(() =>
+        jsonResponse({
+          data: null,
+          errors: [{ type: "RATE_LIMITED", message: "rate limit" }],
+        }),
+      ).fetchImpl,
+    });
+    await expectGithubError(rateLimited.getBlobTexts(["sha-a"]), {
+      kind: "rate_limited",
+      operation: "getBlobTexts",
+    });
+
+    const forbidden = createGithubService({
+      ...baseOptions,
+      fetchImpl: createMockFetch(() =>
+        jsonResponse({
+          data: null,
+          errors: [{ type: "FORBIDDEN", message: "forbidden" }],
+        }),
+      ).fetchImpl,
+    });
+    await expectGithubError(forbidden.getBlobTexts(["sha-a"]), {
+      kind: "forbidden",
+      operation: "getBlobTexts",
+    });
+
+    const invalidRepo = createGithubService({
+      token: "github_pat_test",
+      repo: "invalid-repo-name",
+      fetchImpl: createMockFetch(() => jsonResponse({})).fetchImpl,
+    });
+    await expectGithubError(invalidRepo.getBlobTexts(["sha-a"]), {
+      kind: "validation_failed",
+      operation: "getBlobTexts",
+    });
+  });
+});
+
 describe("githubService commitChanges", () => {
   it("creates blobs, tree, commit and updates the branch ref atomically", async () => {
     let blobIndex = 0;

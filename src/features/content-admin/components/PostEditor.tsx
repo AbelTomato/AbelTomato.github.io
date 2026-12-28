@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { ArrowLeft, RefreshCw, Save, Send, X } from "lucide-react";
 
 import { Button } from "@components/ui/button";
@@ -77,6 +78,18 @@ export default function PostEditor({
   const [savingMode, setSavingMode] = useState<"draft" | "publish" | null>(null);
   const [uploadingCount, setUploadingCount] = useState(0);
   const editorRef = useRef<MarkdownEditorHandle>(null);
+  const alertRef = useRef<HTMLDivElement>(null);
+
+  function reportError(message: string) {
+    setError(message);
+    toast.error(message, { duration: 6000 });
+  }
+
+  useEffect(() => {
+    if ((error || issues.length > 0) && alertRef.current) {
+      alertRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [error, issues]);
 
   const isNew = !currentPath;
   const saving = savingMode !== null;
@@ -169,7 +182,7 @@ export default function PostEditor({
   async function uploadImage(file: File): Promise<string | null> {
     const targetPath = getUploadPath();
     if (!targetPath) {
-      setError("请先填写合法的 slug 再上传图片");
+      reportError("请先填写合法的 slug 再上传图片");
       setIssues([]);
       return null;
     }
@@ -205,7 +218,7 @@ export default function PostEditor({
         onAuthError();
         return null;
       }
-      setError(
+      reportError(
         caught instanceof Error ? caught.message : "图片上传失败，请稍后重试",
       );
       return null;
@@ -244,6 +257,9 @@ export default function PostEditor({
 
     if (validationIssues.length > 0) {
       setIssues(validationIssues);
+      toast.error(validationIssues[0] ?? "请先修正表单中的问题", {
+        duration: 6000,
+      });
       return;
     }
 
@@ -270,6 +286,7 @@ export default function PostEditor({
       setSlugTouched(true);
       setFormValues((prev) => ({ ...prev, draft }));
       setNotice(draft ? "草稿已保存" : "已提交，等待自动构建");
+      toast.success(draft ? "草稿已保存" : "已提交，等待自动构建");
       onSaved?.();
     } catch (caught) {
       if (isAdminAuthError(caught)) {
@@ -278,13 +295,13 @@ export default function PostEditor({
       }
       if (caught instanceof AdminApiError && caught.status === 409) {
         setConflict(true);
-        setError(
+        reportError(
           currentPath
             ? `${caught.message}（文章可能已被外部更新，请重新加载后再保存）`
             : `${caught.message}（目标文章可能已存在，请返回列表刷新后重试）`,
         );
       } else {
-        setError(
+        reportError(
           caught instanceof Error ? caught.message : "保存失败，请稍后重试",
         );
       }
@@ -365,40 +382,42 @@ export default function PostEditor({
         </div>
       ) : null}
 
-      {error ? (
-        <div
-          role="alert"
-          className="space-y-3 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive"
-        >
-          <p>{error}</p>
-          {conflict && currentPath ? (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={handleReload}
-              disabled={saving}
-            >
-              <RefreshCw />
-              重新加载文章
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
+      <div ref={alertRef} className="space-y-3">
+        {error ? (
+          <div
+            role="alert"
+            className="space-y-3 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive"
+          >
+            <p>{error}</p>
+            {conflict && currentPath ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={handleReload}
+                disabled={saving}
+              >
+                <RefreshCw />
+                重新加载文章
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
 
-      {issues.length > 0 ? (
-        <div
-          role="alert"
-          className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive"
-        >
-          <p className="font-medium">请先修正以下问题：</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {issues.map((issue, index) => (
-              <li key={`${issue}-${index}`}>{issue}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+        {issues.length > 0 ? (
+          <div
+            role="alert"
+            className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive"
+          >
+            <p className="font-medium">请先修正以下问题：</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {issues.map((issue, index) => (
+                <li key={`${issue}-${index}`}>{issue}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
 
       <Card>
         <CardHeader>
@@ -507,7 +526,7 @@ export default function PostEditor({
         heroUploading={uploading}
         onUploadHero={uploadImage}
         onRemoveHero={() => updateFormValues({ heroImage: "" })}
-        onError={(message) => setError(message)}
+        onError={reportError}
         disabled={saving}
       />
 
@@ -534,7 +553,7 @@ export default function PostEditor({
             uploading={uploading}
             disabled={saving}
             images={images}
-            onError={(message) => setError(message)}
+            onError={reportError}
           />
         </CardContent>
       </Card>

@@ -108,6 +108,22 @@ function createFakeGithub(initial: Record<string, string | Uint8Array>) {
         text,
       };
     },
+    async getBlobTexts(shas) {
+      const wanted = new Set(shas);
+      const result = new Map<string, string | null>();
+      for (const file of files.values()) {
+        if (!wanted.has(file.sha)) {
+          continue;
+        }
+        result.set(
+          file.sha,
+          typeof file.content === "string"
+            ? file.content
+            : new TextDecoder().decode(file.content),
+        );
+      }
+      return result;
+    },
     async commitChanges(input) {
       commits.push(input);
       for (const [path, expected] of Object.entries(input.expectedShas ?? {})) {
@@ -708,6 +724,47 @@ describe("contentService uploadAsset", () => {
 });
 
 describe("contentService error types", () => {
+  it("loads post contents with a single batched blob request", async () => {
+    const fake = createFakeGithub(BASE_FILES);
+    const getFile = vi.fn(fake.github.getFile);
+    const getBlobTexts = vi.fn(fake.github.getBlobTexts);
+    const service = createContentService({
+      github: { ...fake.github, getFile, getBlobTexts },
+      contentBase: CONTENT_BASE,
+      repo: "AbelTomato/AbelTomato.github.io",
+      branch: "main",
+      columnsPath: COLUMNS_PATH,
+    });
+
+    const posts = await service.listPosts();
+
+    expect(posts).toHaveLength(2);
+    expect(getBlobTexts).toHaveBeenCalledTimes(1);
+    expect(getFile).not.toHaveBeenCalled();
+  });
+
+  it("propagates GitHub errors from batch blob reads instead of marking parse errors", async () => {
+    const fake = createFakeGithub(BASE_FILES);
+    const service = createContentService({
+      github: {
+        ...fake.github,
+        getBlobTexts: vi.fn().mockRejectedValue(
+          new GithubError("rate_limited", "GitHub API 请求频率超限，请稍后重试", {
+            operation: "getBlobTexts",
+          }),
+        ),
+      },
+      contentBase: CONTENT_BASE,
+      repo: "AbelTomato/AbelTomato.github.io",
+      branch: "main",
+      columnsPath: COLUMNS_PATH,
+    });
+
+    await expect(service.listPosts()).rejects.toMatchObject({
+      kind: "rate_limited",
+    });
+  });
+
   it("propagates GitHub errors from the client", async () => {
     const github: GithubService = {
       getTree: vi
@@ -718,6 +775,7 @@ describe("contentService error types", () => {
           }),
         ),
       getFile: vi.fn(),
+      getBlobTexts: vi.fn(),
       commitChanges: vi.fn(),
     };
     const service = createContentService({
