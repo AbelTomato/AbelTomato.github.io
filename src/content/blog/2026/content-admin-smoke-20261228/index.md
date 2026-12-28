@@ -4,7 +4,6 @@ description: '内容后台真实仓库冒烟测试文章，验证完成后自动
 pubDate: "2026-12-28T16:20:00+08:00"
 heroImage: "./my706jp5lvk1-smoke-cover.png"
 tags: ["Smoke Test"]
-draft: true
 comments: false
 ---
 
