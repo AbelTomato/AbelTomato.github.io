@@ -4,6 +4,8 @@ import { createDb } from "./db/client";
 import { createDrizzleCommentRepository } from "./repositories/commentRepository";
 import { createAuthService } from "./services/authService";
 import { createCommentService } from "./services/commentService";
+import { createContentService } from "./services/contentService";
+import { createGithubService } from "./services/githubService";
 import { createTurnstileService } from "./services/turnstileService";
 
 interface WorkerEnv {
@@ -68,11 +70,25 @@ function getApp(env: WorkerEnv) {
           jwtSecret: config.jwtSecret,
         })
       : undefined;
+  const contentService =
+    authService && config.githubToken && config.githubRepo
+      ? createContentService({
+          github: createGithubService({
+            token: config.githubToken,
+            repo: config.githubRepo,
+            branch: config.githubBranch,
+          }),
+          contentBase: config.contentBase,
+          repo: config.githubRepo,
+          branch: config.githubBranch,
+        })
+      : undefined;
 
   return createApp({
     allowedOrigins: config.allowedOrigins,
     authService,
     commentService,
+    contentService,
     turnstileService,
   });
 }
