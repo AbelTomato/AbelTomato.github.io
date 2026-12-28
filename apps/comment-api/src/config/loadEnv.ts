@@ -48,10 +48,13 @@ export function loadLocalEnv() {
   const candidatePaths = [
     resolve(cwd, ".env"),
     resolve(cwd, ".env.local"),
+    resolve(cwd, ".dev.vars"),
     resolve(cwd, "apps/comment-api/.env"),
     resolve(cwd, "apps/comment-api/.env.local"),
+    resolve(cwd, "apps/comment-api/.dev.vars"),
     resolve(cwd, "../../.env"),
     resolve(cwd, "../../.env.local"),
+    resolve(cwd, "../../.dev.vars"),
   ];
 
   for (const path of candidatePaths) {

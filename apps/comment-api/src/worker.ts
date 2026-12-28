@@ -16,6 +16,10 @@ interface WorkerEnv {
   COMMENT_ALLOWED_ORIGINS?: string;
   TURNSTILE_SECRET_KEY?: string;
   COMMENT_HASH_SALT?: string;
+  GITHUB_TOKEN?: string;
+  GITHUB_REPO?: string;
+  GITHUB_BRANCH?: string;
+  CONTENT_BASE?: string;
   HYPERDRIVE?: {
     connectionString: string;
   };
@@ -33,6 +37,10 @@ function getApp(env: WorkerEnv) {
     COMMENT_ALLOWED_ORIGINS: env.COMMENT_ALLOWED_ORIGINS,
     TURNSTILE_SECRET_KEY: env.TURNSTILE_SECRET_KEY,
     COMMENT_HASH_SALT: env.COMMENT_HASH_SALT,
+    GITHUB_TOKEN: env.GITHUB_TOKEN,
+    GITHUB_REPO: env.GITHUB_REPO,
+    GITHUB_BRANCH: env.GITHUB_BRANCH,
+    CONTENT_BASE: env.CONTENT_BASE,
   });
 
   const databaseConnectionString =
