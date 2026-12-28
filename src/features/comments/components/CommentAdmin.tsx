@@ -1,18 +1,14 @@
 import { useEffect, useState } from "react";
 import { Check, LogIn, RefreshCw, Trash2, X } from "lucide-react";
 
+import { useAdminAuth } from "@features/admin/useAdminAuth";
 import { Button } from "@components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@components/ui/card";
 import { SpinnerLoader } from "@components/ui/SpinnerLoader";
-import {
-  adminLogin,
-  fetchAdminComments,
-  updateAdminCommentStatus,
-} from "../adminApi";
+import { fetchAdminComments, updateAdminCommentStatus } from "../adminApi";
 import type { AdminComment, AdminCommentStatus } from "../adminTypes";
 import { getCommentResourceLabel } from "../constants";
 
-const tokenStorageKey = "comment-admin-token";
 const statuses: Array<{ value: AdminCommentStatus; label: string }> = [
   { value: "pending", label: "待审核" },
   { value: "approved", label: "已通过" },
@@ -21,17 +17,13 @@ const statuses: Array<{ value: AdminCommentStatus; label: string }> = [
 ];
 
 export default function CommentAdmin() {
-  const [token, setToken] = useState<string | null>(null);
+  const { token, login, logout: clearAuth, invalidate, isAuthError } = useAdminAuth();
   const [password, setPassword] = useState("");
   const [comments, setComments] = useState<AdminComment[]>([]);
   const [status, setStatus] = useState<AdminCommentStatus>("pending");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    setToken(window.localStorage.getItem(tokenStorageKey));
-  }, []);
 
   async function loadComments(activeToken = token, activeStatus = status) {
     if (!activeToken) return;
@@ -41,11 +33,9 @@ export default function CommentAdmin() {
     try {
       setComments(await fetchAdminComments(activeToken, activeStatus));
     } catch (caught) {
-      const text = caught instanceof Error ? caught.message : "评论加载失败";
-      setError(text);
-      if (text.includes("登录") || text.includes("认证") || text.includes("授权")) {
-        window.localStorage.removeItem(tokenStorageKey);
-        setToken(null);
+      setError(caught instanceof Error ? caught.message : "评论加载失败");
+      if (isAuthError(caught)) {
+        invalidate();
       }
     } finally {
       setLoading(false);
@@ -61,9 +51,7 @@ export default function CommentAdmin() {
     setLoading(true);
     setError("");
     try {
-      const nextToken = await adminLogin(password);
-      window.localStorage.setItem(tokenStorageKey, nextToken);
-      setToken(nextToken);
+      await login(password);
       setPassword("");
       setMessage("登录成功");
     } catch (caught) {
@@ -90,8 +78,7 @@ export default function CommentAdmin() {
   }
 
   function logout() {
-    window.localStorage.removeItem(tokenStorageKey);
-    setToken(null);
+    clearAuth();
     setComments([]);
     setMessage("已退出登录");
   }
