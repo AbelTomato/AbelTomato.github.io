@@ -35,6 +35,13 @@ export const friendsList: Friend[] = [
     cover: getImg(coverImages, "lpl"),
   },
   {
+    name: "神奇的马桶盖",
+    description: "SZU最高的山，最长的河，金融数学计算机三修，精力无限之人",
+    url: "https://peixuan-blog.vercel.app/",
+    avatar: getImg(avatarImages, "lpx"),
+    cover: getImg(coverImages, "lpx"),
+  },
+  {
     name: "独立寒秋",
     description: "润走跑路宣传大使，致力于研究大模型微调等领域，我在学校最得力的内应",
     url: "https://tiantingnote.com/",
