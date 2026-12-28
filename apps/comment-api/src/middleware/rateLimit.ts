@@ -5,6 +5,8 @@ import { createHttpError } from "../http/errors";
 interface RateLimitOptions {
   windowMs: number;
   maxRequests: number;
+  /** 需要计数的 HTTP 方法，默认仅 POST（保持评论接口原有行为） */
+  methods?: string[];
 }
 
 interface Bucket {
@@ -15,11 +17,13 @@ interface Bucket {
 export function createRateLimitMiddleware({
   windowMs,
   maxRequests,
+  methods = ["POST"],
 }: RateLimitOptions) {
   const buckets = new Map<string, Bucket>();
+  const countedMethods = new Set(methods.map((method) => method.toUpperCase()));
 
   return createMiddleware(async (c, next) => {
-    if (c.req.method !== "POST") {
+    if (!countedMethods.has(c.req.method.toUpperCase())) {
       await next();
       return;
     }

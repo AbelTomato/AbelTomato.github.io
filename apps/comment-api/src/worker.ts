@@ -4,6 +4,8 @@ import { createDb } from "./db/client";
 import { createDrizzleCommentRepository } from "./repositories/commentRepository";
 import { createAuthService } from "./services/authService";
 import { createCommentService } from "./services/commentService";
+import { createContentService } from "./services/contentService";
+import { createGithubService } from "./services/githubService";
 import { createTurnstileService } from "./services/turnstileService";
 
 interface WorkerEnv {
@@ -16,6 +18,11 @@ interface WorkerEnv {
   COMMENT_ALLOWED_ORIGINS?: string;
   TURNSTILE_SECRET_KEY?: string;
   COMMENT_HASH_SALT?: string;
+  GITHUB_TOKEN?: string;
+  GITHUB_REPO?: string;
+  GITHUB_BRANCH?: string;
+  GITHUB_API_BASE_URL?: string;
+  CONTENT_BASE?: string;
   HYPERDRIVE?: {
     connectionString: string;
   };
@@ -33,6 +40,11 @@ function getApp(env: WorkerEnv) {
     COMMENT_ALLOWED_ORIGINS: env.COMMENT_ALLOWED_ORIGINS,
     TURNSTILE_SECRET_KEY: env.TURNSTILE_SECRET_KEY,
     COMMENT_HASH_SALT: env.COMMENT_HASH_SALT,
+    GITHUB_TOKEN: env.GITHUB_TOKEN,
+    GITHUB_REPO: env.GITHUB_REPO,
+    GITHUB_BRANCH: env.GITHUB_BRANCH,
+    GITHUB_API_BASE_URL: env.GITHUB_API_BASE_URL,
+    CONTENT_BASE: env.CONTENT_BASE,
   });
 
   const databaseConnectionString =
@@ -60,11 +72,26 @@ function getApp(env: WorkerEnv) {
           jwtSecret: config.jwtSecret,
         })
       : undefined;
+  const contentService =
+    authService && config.githubToken && config.githubRepo
+      ? createContentService({
+          github: createGithubService({
+            token: config.githubToken,
+            repo: config.githubRepo,
+            branch: config.githubBranch,
+            ...(config.githubApiBaseUrl ? { apiBaseUrl: config.githubApiBaseUrl } : {}),
+          }),
+          contentBase: config.contentBase,
+          repo: config.githubRepo,
+          branch: config.githubBranch,
+        })
+      : undefined;
 
   return createApp({
     allowedOrigins: config.allowedOrigins,
     authService,
     commentService,
+    contentService,
     turnstileService,
   });
 }

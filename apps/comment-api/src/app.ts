@@ -6,17 +6,20 @@ import { createRateLimitMiddleware } from "./middleware/rateLimit";
 import { securityHeadersMiddleware } from "./middleware/securityHeaders";
 import { createAdminRoute } from "./routes/admin";
 import { createCommentsRoute } from "./routes/comments";
+import { createContentRoute } from "./routes/content";
 import type { AuthService } from "./services/authService";
 import {
   createUnavailableCommentService,
   type CommentService,
 } from "./services/commentService";
+import type { ContentService } from "./services/contentService";
 import type { TurnstileService } from "./services/turnstileService";
 
 interface CreateAppOptions {
   allowedOrigins?: string[];
   authService?: AuthService;
   commentService?: CommentService;
+  contentService?: ContentService;
   turnstileService?: TurnstileService;
 }
 
@@ -48,6 +51,24 @@ export function createApp(options: CreateAppOptions = {}) {
       turnstileService: options.turnstileService,
     }),
   );
+
+  if (options.authService && options.contentService) {
+    app.use(
+      "/api/admin/content/*",
+      createRateLimitMiddleware({
+        windowMs: 60_000,
+        maxRequests: 60,
+        methods: ["POST", "PUT"],
+      }),
+    );
+    app.route(
+      "/api/admin/content",
+      createContentRoute({
+        authService: options.authService,
+        contentService: options.contentService,
+      }),
+    );
+  }
 
   if (options.authService) {
     app.route(

@@ -19,7 +19,10 @@ export function createCorsMiddleware({ allowedOrigins }: CorsOptions) {
     if (origin && allowed.has(origin)) {
       c.header("Access-Control-Allow-Origin", origin);
       c.header("Access-Control-Allow-Headers", "content-type, authorization");
-      c.header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
+      c.header(
+        "Access-Control-Allow-Methods",
+        "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      );
     }
 
     if (c.req.method === "OPTIONS") {

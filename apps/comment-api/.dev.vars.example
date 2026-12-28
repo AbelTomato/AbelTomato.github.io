@@ -1,0 +1,29 @@
+# 本地开发配置示例
+# 复制为 apps/comment-api/.dev.vars 后按需填写（该文件已被 .gitignore 忽略，不要提交）。
+# 本地 Node 服务（pnpm dev）通过 loadLocalEnv 读取 .dev.vars，wrangler dev 也会读取同一文件。
+
+# --- 评论后台 ---
+# 管理员密码的 SHA-256 十六进制哈希（64 位），生成方式：
+#   node -e "console.log(require('node:crypto').createHash('sha256').update('你的密码').digest('hex'))"
+COMMENT_ADMIN_PASSWORD_HASH=
+# 至少 32 位随机字符串，用于签发管理员 token
+COMMENT_JWT_SECRET=
+# 允许跨域访问的前端来源，逗号分隔
+COMMENT_ALLOWED_ORIGINS=http://localhost:4321
+# 本地有 Postgres 时填写；同时需要 COMMENT_HASH_SALT（至少 16 位）
+# DATABASE_URL=postgres://user:pass@localhost:5432/comment_api
+# COMMENT_HASH_SALT=
+# Cloudflare Turnstile 服务端密钥（可选）
+# TURNSTILE_SECRET_KEY=
+
+# --- 网页文章管理后台 ---
+# GitHub fine-grained PAT，仅授予本仓库 Contents: Read and write
+GITHUB_TOKEN=
+# 仓库全名，格式 owner/repo
+GITHUB_REPO=AbelTomato/AbelTomato.github.io
+# 提交目标分支
+GITHUB_BRANCH=main
+# 文章内容目录（相对仓库根目录，不允许绝对路径或 ..）
+CONTENT_BASE=src/content/blog
+# 仅本地联调使用：覆盖 GitHub REST API 地址（指向本地 mock 服务），生产不要配置
+# GITHUB_API_BASE_URL=http://127.0.0.1:4010

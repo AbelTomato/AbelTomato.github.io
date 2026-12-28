@@ -1,17 +1,21 @@
 export type ErrorCode =
   | "BAD_REQUEST"
+  | "CONFLICT"
   | "FORBIDDEN"
   | "NOT_FOUND"
   | "RATE_LIMITED"
   | "UNAUTHORIZED"
+  | "BAD_GATEWAY"
   | "INTERNAL_SERVER_ERROR";
 
+export type HttpErrorStatus = 400 | 401 | 403 | 404 | 409 | 429 | 500 | 502;
+
 export class HttpError extends Error {
-  readonly status: 400 | 401 | 403 | 404 | 429 | 500;
+  readonly status: HttpErrorStatus;
   readonly code: ErrorCode;
 
   constructor(
-    status: 400 | 401 | 403 | 404 | 429 | 500,
+    status: HttpErrorStatus,
     code: ErrorCode,
     message: string,
   ) {
@@ -23,7 +27,7 @@ export class HttpError extends Error {
 }
 
 export function createHttpError(
-  status: 400 | 401 | 403 | 404 | 429 | 500,
+  status: HttpErrorStatus,
   code: ErrorCode,
   message: string,
 ) {

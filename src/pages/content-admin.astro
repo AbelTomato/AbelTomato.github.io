@@ -1,0 +1,14 @@
+---
+import ContentAdmin from "@features/content-admin/components/ContentAdmin";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="文章管理" description="管理博客文章的草稿与发布">
+  <main class="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight">文章管理</h1>
+      <p class="mt-2 text-sm text-muted-foreground">在浏览器里新建、编辑并发布博客文章</p>
+    </div>
+    <ContentAdmin client:load />
+  </main>
+</BaseLayout>
