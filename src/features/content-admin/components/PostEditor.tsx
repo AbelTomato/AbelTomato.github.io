@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { ArrowLeft, RefreshCw, Save, Send, X } from "lucide-react";
+import { ArrowLeft, Pencil, RefreshCw, Save, Send, X } from "lucide-react";
 
 import { Button } from "@components/ui/button";
 import {
@@ -25,6 +25,7 @@ import {
   createEmptyFormValues,
   formValuesToFrontmatter,
   getYearFromPubDate,
+  parseTags,
   postToFormValues,
   validateFrontmatterForm,
   type PostFormValues,
@@ -38,6 +39,7 @@ import {
 } from "../utils/slug";
 import FrontmatterForm from "./FrontmatterForm";
 import MarkdownEditor, { type MarkdownEditorHandle } from "./MarkdownEditor";
+import PostPreview, { type PostPreviewHandle } from "./PostPreview";
 
 export interface PostEditorProps {
   token: string;
@@ -77,7 +79,9 @@ export default function PostEditor({
   const [conflict, setConflict] = useState(false);
   const [savingMode, setSavingMode] = useState<"draft" | "publish" | null>(null);
   const [uploadingCount, setUploadingCount] = useState(0);
+  const [syncScroll, setSyncScroll] = useState(true);
   const editorRef = useRef<MarkdownEditorHandle>(null);
+  const previewRef = useRef<PostPreviewHandle>(null);
   const alertRef = useRef<HTMLDivElement>(null);
 
   function reportError(message: string) {
@@ -160,6 +164,10 @@ export default function PostEditor({
   const heroPreviewUrl = formValues.heroImage
     ? imageUrls[formValues.heroImage] ?? null
     : null;
+  const previewTags = useMemo(
+    () => parseTags(formValues.tagsInput),
+    [formValues.tagsInput],
+  );
 
   function updateFormValues(patch: Partial<PostFormValues>) {
     setFormValues((prev) => ({ ...prev, ...patch }));
@@ -419,9 +427,10 @@ export default function PostEditor({
         ) : null}
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>文章路径</CardTitle>
+      <div className="mx-auto max-w-4xl space-y-5">
+        <Card>
+          <CardHeader>
+            <CardTitle>文章路径</CardTitle>
           <CardDescription>
             {isNew
               ? "新建文章目录为 src/content/blog/<年份>/<slug>/index.md"
@@ -518,43 +527,85 @@ export default function PostEditor({
         </CardContent>
       </Card>
 
-      <FrontmatterForm
-        values={formValues}
-        onChange={updateFormValues}
-        columns={meta?.columns ?? []}
-        heroPreviewUrl={heroPreviewUrl}
-        heroUploading={uploading}
-        onUploadHero={uploadImage}
-        onRemoveHero={() => updateFormValues({ heroImage: "" })}
-        onError={reportError}
-        disabled={saving}
-      />
+        <FrontmatterForm
+          values={formValues}
+          onChange={updateFormValues}
+          columns={meta?.columns ?? []}
+          heroPreviewUrl={heroPreviewUrl}
+          heroUploading={uploading}
+          onUploadHero={uploadImage}
+          onRemoveHero={() => updateFormValues({ heroImage: "" })}
+          onError={reportError}
+          disabled={saving}
+        />
+      </div>
 
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-start justify-between gap-2">
+      <Card className="overflow-hidden">
+        <CardHeader className="border-b border-border">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <CardTitle>正文</CardTitle>
               <CardDescription>
-                Markdown 正文；支持粘贴、拖拽或点击「插入图片」上传图片并自动插入 ./文件名
+                左侧编辑 Markdown，右侧实时预览；支持粘贴、拖拽或点击「插入图片」上传并自动插入 ./文件名
               </CardDescription>
             </div>
-            <span className="rounded-full border px-2 py-0.5 text-[11px] text-muted-foreground">
-              实时预览将在二期接入
-            </span>
+            <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={syncScroll}
+                onChange={(event) => setSyncScroll(event.target.checked)}
+                disabled={saving}
+                className="size-3.5 accent-primary"
+              />
+              同步滚动
+            </label>
           </div>
         </CardHeader>
-        <CardContent>
-          <MarkdownEditor
-            ref={editorRef}
-            value={body}
-            onChange={setBody}
-            onUploadImage={uploadImage}
-            uploading={uploading}
-            disabled={saving}
-            images={images}
-            onError={reportError}
-          />
+        <CardContent className="p-0">
+          <div className="grid divide-y divide-border lg:h-[calc(100vh-11rem)] lg:min-h-[560px] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+            <div className="flex min-w-0 flex-col lg:h-full lg:min-h-0">
+              <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-2 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <Pencil className="size-3.5" />
+                  Markdown 编辑
+                </span>
+                <span>{body.length} 字符</span>
+              </div>
+              <div className="flex min-h-0 flex-1 flex-col p-4">
+                <MarkdownEditor
+                  ref={editorRef}
+                  value={body}
+                  onChange={setBody}
+                  onUploadImage={uploadImage}
+                  uploading={uploading}
+                  disabled={saving}
+                  images={images}
+                  onError={reportError}
+                  fillHeight
+                  onScrollRatio={
+                    syncScroll
+                      ? (ratio) => previewRef.current?.scrollToRatio(ratio)
+                      : undefined
+                  }
+                />
+              </div>
+            </div>
+            <div className="flex max-h-[70vh] min-w-0 flex-col overflow-hidden lg:max-h-none lg:h-full lg:min-h-0">
+              <PostPreview
+                ref={previewRef}
+                body={body}
+                title={formValues.title}
+                description={formValues.description}
+                pubDate={formValues.pubDate}
+                updatedDate={formValues.updatedDate}
+                tags={previewTags}
+                draft={formValues.draft}
+                heroImage={formValues.heroImage}
+                heroImageUrl={heroPreviewUrl}
+                imageUrls={imageUrls}
+              />
+            </div>
+          </div>
         </CardContent>
       </Card>
 

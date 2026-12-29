@@ -305,6 +305,67 @@ pre code {
   @apply absolute inset-y-0 left-0 w-12 select-none border-r border-border bg-muted/30 py-4 pr-3 text-right font-mono text-sm leading-6 text-muted-foreground;
 }
 
+/* ========== 文章后台：实时预览 ========== */
+.post-preview-content.prose h1 {
+  @apply mt-8 mb-4 text-2xl font-bold tracking-tight;
+}
+.post-preview-content.prose h2 {
+  @apply mt-8 mb-4 border-b border-border pb-2 text-2xl font-bold tracking-tight;
+}
+.post-preview-content.prose h3 {
+  @apply mt-6 mb-3 text-xl font-bold tracking-tight;
+}
+.post-preview-content.prose h4 {
+  @apply mt-5 mb-2 border-l-4 border-primary/60 pl-3 text-lg font-bold;
+}
+.post-preview-content.prose h5 {
+  @apply mt-4 mb-1.5 text-base font-semibold;
+}
+.post-preview-content.prose h6 {
+  @apply mt-4 mb-1.5 text-sm font-bold;
+}
+.post-preview-content.prose :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 3rem;
+}
+.post-preview-content.prose img {
+  @apply rounded-lg;
+}
+.post-preview-content.prose .preview-missing-image {
+  @apply my-2 inline-flex items-center gap-1 rounded-md border border-dashed border-destructive/50 bg-destructive/10 px-2 py-1 font-mono text-xs text-destructive no-underline;
+}
+.post-preview-content.prose .preview-mermaid {
+  @apply my-6 flex justify-center overflow-x-auto rounded-xl border border-border bg-card p-4 shadow-sm;
+}
+.post-preview-content.prose .preview-mermaid__placeholder {
+  @apply text-sm text-muted-foreground;
+}
+.post-preview-content.prose .preview-mermaid--error {
+  @apply block border-destructive/30;
+}
+.post-preview-content.prose .preview-mermaid--error p {
+  @apply m-0 mb-2 text-sm text-destructive;
+}
+.post-preview-content.prose .preview-mermaid--error pre {
+  @apply m-0 rounded-lg bg-muted/50 p-3 text-xs;
+}
+.post-preview-content.prose .preview-mermaid svg {
+  @apply h-auto max-w-full;
+}
+.post-preview-content.prose .code-block__header {
+  @apply px-3 py-2;
+}
+.post-preview-content.prose .code-block__language,
+.post-preview-content.prose .code-block__copy,
+.post-preview-content.prose .code-block__toggle {
+  @apply px-2 py-1 text-xs;
+}
+.post-preview-content.prose .code-block__body > pre {
+  padding-left: 3.25rem;
+}
+.post-preview-content.prose .code-block__line-numbers {
+  @apply w-10 pr-2 text-xs leading-6;
+}
+
 .reading-progress {
   @apply fixed inset-x-0 top-0 z-50 h-1 bg-transparent;
 }

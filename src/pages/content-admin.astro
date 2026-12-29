@@ -2,11 +2,12 @@
 import ContentAdmin from "@features/content-admin/components/ContentAdmin";
 import ToastViewport from "@components/ui/ToastViewport";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import "katex/dist/katex.min.css";
 ---
 
 <BaseLayout title="文章管理" description="管理博客文章的草稿与发布">
-  <main class="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-    <div class="mb-8">
+  <main class="mx-auto w-full max-w-[1500px] px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mx-auto mb-8 max-w-4xl">
       <h1 class="text-3xl font-bold tracking-tight">文章管理</h1>
       <p class="mt-2 text-sm text-muted-foreground">在浏览器里新建、编辑并发布博客文章</p>
     </div>

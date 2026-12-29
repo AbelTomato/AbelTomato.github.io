@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@components/ui/card";
 import { SpinnerLoader } from "@components/ui/SpinnerLoader";
+import { cn } from "@components/lib/utils";
 import { fetchMeta, fetchPosts } from "../api";
 import type { AdminPostSummary, ContentMeta } from "../types";
 import PostEditor from "./PostEditor";
@@ -142,7 +143,7 @@ export default function ContentAdmin() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className={cn("space-y-6", view.type === "list" && "mx-auto max-w-4xl")}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-sm text-muted-foreground">
           {view.type === "list"

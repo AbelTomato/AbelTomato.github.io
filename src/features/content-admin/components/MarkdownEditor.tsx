@@ -74,6 +74,10 @@ export interface MarkdownEditorProps {
   disabled?: boolean;
   images?: AdminPostImage[];
   onError?: (message: string) => void;
+  /** 撑满父容器高度（双栏预览布局），textarea 内部滚动 */
+  fillHeight?: boolean;
+  /** 文本域滚动比例（0-1），用于驱动预览区同步滚动 */
+  onScrollRatio?: (ratio: number) => void;
 }
 
 const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorProps>(
@@ -86,6 +90,8 @@ const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorProps>(
       disabled = false,
       images,
       onError,
+      fillHeight = false,
+      onScrollRatio,
     },
     ref,
   ) {
@@ -228,8 +234,16 @@ const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorProps>(
     const toolbarDisabled = disabled || uploading;
 
     return (
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-1.5" aria-label="Markdown 工具栏">
+      <div
+        className={cn(
+          "flex flex-col gap-3",
+          fillHeight && "min-h-0 flex-1",
+        )}
+      >
+        <div
+          className="flex shrink-0 flex-wrap items-center gap-1.5"
+          aria-label="Markdown 工具栏"
+        >
           <div className="flex items-center gap-0.5 rounded-lg border bg-muted/30 p-0.5">
             <Button
               type="button"
@@ -416,18 +430,34 @@ const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorProps>(
           onDragOver={handleDragOver}
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
+          onScroll={(event) => {
+            if (!onScrollRatio) {
+              return;
+            }
+            const element = event.currentTarget;
+            const maxScroll = element.scrollHeight - element.clientHeight;
+            onScrollRatio(maxScroll > 0 ? element.scrollTop / maxScroll : 0);
+          }}
           disabled={disabled || uploading}
           spellCheck={false}
           rows={18}
           placeholder="在这里编写 Markdown 正文，可直接粘贴或拖拽图片上传..."
           className={cn(
-            "min-h-[420px] w-full resize-y rounded-lg border border-input bg-background px-3 py-2 font-mono text-sm leading-6 outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30",
+            "w-full rounded-lg border border-input bg-background px-3 py-2 font-mono text-sm leading-6 outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30",
+            fillHeight
+              ? "min-h-[420px] flex-1 resize-none lg:min-h-0"
+              : "min-h-[420px] resize-y",
             dragging && "border-primary ring-3 ring-primary/20",
           )}
         />
 
         {images && images.length > 0 ? (
-          <div className="space-y-2">
+          <div
+            className={cn(
+              "shrink-0 space-y-2",
+              fillHeight && "max-h-36 overflow-y-auto pr-1",
+            )}
+          >
             <p className="text-xs text-muted-foreground">
               同目录图片（点击缩略图插入正文）
             </p>
