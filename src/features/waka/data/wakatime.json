@@ -1,26 +1,26 @@
 {
-  "lastUpdate": "2026-12-29T07:07:17.608Z",
-  "total": "130 hrs 33 mins",
-  "daily_average": "3 hrs 25 mins",
+  "lastUpdate": "2026-12-29T10:22:01.014Z",
+  "total": "133 hrs 14 mins",
+  "daily_average": "3 hrs 30 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 70829.219,
-      "total_text": "19h 40m",
+      "total_seconds": 80492.746,
+      "total_text": "22h 21m",
       "days_active": 5
     },
     "last_30_days": {
-      "total_seconds": 377070.572,
-      "total_text": "104h 44m",
+      "total_seconds": 386734.099,
+      "total_text": "107h 25m",
       "days_active": 23
     },
     "last_365_days": {
-      "total_seconds": 5010164.738000001,
-      "total_text": "1391h 42m",
+      "total_seconds": 5019828.265000001,
+      "total_text": "1394h 23m",
       "days_active": 284
     },
     "all_time": {
-      "total_seconds": 5010164.738000001,
-      "total_text": "1391h 42m",
+      "total_seconds": 5019828.265000001,
+      "total_text": "1394h 23m",
       "days_active": 284
     }
   },
@@ -57,8 +57,8 @@
     },
     {
       "date": "2026-12-29",
-      "seconds": 13440.347,
-      "text": "3 hrs 44 mins"
+      "seconds": 23103.874,
+      "text": "6 hrs 25 mins"
     }
   ],
   "heatmap": [
@@ -1280,13 +1280,13 @@
     },
     {
       "date": "2026-12-29",
-      "seconds": 13440.347
+      "seconds": 23103.874
     }
   ],
   "languages": [
     {
       "name": "Markdown",
-      "total_seconds": 1727244.3464890008
+      "total_seconds": 1731237.1444890008
     },
     {
       "name": "Python",
@@ -1298,7 +1298,7 @@
     },
     {
       "name": "TypeScript",
-      "total_seconds": 352193.2680000003
+      "total_seconds": 352677.3100000003
     },
     {
       "name": "JavaScript",
@@ -1306,7 +1306,7 @@
     },
     {
       "name": "Java",
-      "total_seconds": 146877.87299999996
+      "total_seconds": 148153.93199999997
     },
     {
       "name": "Astro",
@@ -1314,7 +1314,7 @@
     },
     {
       "name": "JSON",
-      "total_seconds": 110550.39606799999
+      "total_seconds": 110576.399068
     },
     {
       "name": "SQL",
@@ -1322,7 +1322,7 @@
     },
     {
       "name": "Rust",
-      "total_seconds": 33528.817
+      "total_seconds": 36835.188
     },
     {
       "name": "Bash",
@@ -3971,14 +3971,15 @@
       "INI": 43.095
     },
     "2026-12-29": {
+      "Markdown": 8012.946,
       "JavaScript": 4566.361,
-      "Markdown": 4020.148,
-      "Other": 3740.285,
-      "Java": 478.533,
-      "Rust": 373.977,
+      "Other": 4318.539,
+      "Rust": 3680.348,
+      "Java": 1754.592,
+      "TypeScript": 506.31,
       "Python": 229.852,
-      "TypeScript": 22.268,
-      "JSON": 8.923
+      "JSON": 34.926,
+      "SQL": 0
     }
   }
 }
