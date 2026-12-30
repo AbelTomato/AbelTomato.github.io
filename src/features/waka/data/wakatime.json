@@ -1,26 +1,26 @@
 {
-  "lastUpdate": "2026-12-30T05:01:41.372Z",
-  "total": "134 hrs 11 mins",
-  "daily_average": "3 hrs 32 mins",
+  "lastUpdate": "2026-12-30T13:42:12.429Z",
+  "total": "136 hrs 28 mins",
+  "daily_average": "3 hrs 36 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 58941.781,
-      "total_text": "16h 22m",
+      "total_seconds": 67162.825,
+      "total_text": "18h 39m",
       "days_active": 5
     },
     "last_30_days": {
-      "total_seconds": 366277.708,
-      "total_text": "101h 44m",
+      "total_seconds": 374498.752,
+      "total_text": "104h 1m",
       "days_active": 23
     },
     "last_365_days": {
-      "total_seconds": 5025670.068000001,
-      "total_text": "1396h 1m",
+      "total_seconds": 5033891.112000001,
+      "total_text": "1398h 18m",
       "days_active": 285
     },
     "all_time": {
-      "total_seconds": 5025670.068000001,
-      "total_text": "1396h 1m",
+      "total_seconds": 5033891.112000001,
+      "total_text": "1398h 18m",
       "days_active": 285
     }
   },
@@ -57,8 +57,8 @@
     },
     {
       "date": "2026-12-30",
-      "seconds": 5777.355,
-      "text": "1 hr 36 mins"
+      "seconds": 13998.399,
+      "text": "3 hrs 53 mins"
     }
   ],
   "heatmap": [
@@ -1284,13 +1284,13 @@
     },
     {
       "date": "2026-12-30",
-      "seconds": 5777.355
+      "seconds": 13998.399
     }
   ],
   "languages": [
     {
       "name": "Markdown",
-      "total_seconds": 1734695.990489001
+      "total_seconds": 1738751.1314890007
     },
     {
       "name": "Python",
@@ -1310,7 +1310,7 @@
     },
     {
       "name": "Java",
-      "total_seconds": 149563.94799999997
+      "total_seconds": 149725.69299999997
     },
     {
       "name": "Astro",
@@ -1322,11 +1322,11 @@
     },
     {
       "name": "SQL",
-      "total_seconds": 42678.121999999996
+      "total_seconds": 42729.365999999995
     },
     {
       "name": "Rust",
-      "total_seconds": 36835.188
+      "total_seconds": 40113.236000000004
     },
     {
       "name": "Bash",
@@ -1358,7 +1358,7 @@
     },
     {
       "name": "Git Config",
-      "total_seconds": 17347.219999999998
+      "total_seconds": 17483.043999999998
     },
     {
       "name": "TOML",
@@ -3986,10 +3986,12 @@
       "SQL": 0
     },
     "2026-12-30": {
-      "Markdown": 3392.502,
-      "Java": 1410.016,
-      "SQL": 453.671,
-      "Other": 419.269,
+      "Markdown": 7447.643,
+      "Rust": 3278.048,
+      "Java": 1571.761,
+      "Other": 958.311,
+      "SQL": 504.915,
+      "Git Config": 135.824,
       "TypeScript": 101.897
     }
   }
