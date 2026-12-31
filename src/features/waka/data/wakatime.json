@@ -1,17 +1,17 @@
 {
-  "lastUpdate": "2026-12-30T23:17:02.153Z",
+  "lastUpdate": "2026-12-31T05:05:52.363Z",
   "total": "136 hrs 28 mins",
   "daily_average": "3 hrs 36 mins",
   "stats": {
     "last_7_days": {
-      "total_seconds": 67162.825,
-      "total_text": "18h 39m",
-      "days_active": 5
+      "total_seconds": 63099.189,
+      "total_text": "17h 31m",
+      "days_active": 4
     },
     "last_30_days": {
-      "total_seconds": 374498.752,
-      "total_text": "104h 1m",
-      "days_active": 23
+      "total_seconds": 351244.223,
+      "total_text": "97h 34m",
+      "days_active": 22
     },
     "last_365_days": {
       "total_seconds": 5033891.112000001,
@@ -25,11 +25,6 @@
     }
   },
   "weekly": [
-    {
-      "date": "2026-12-24",
-      "seconds": 4063.636,
-      "text": "1 hr 7 mins"
-    },
     {
       "date": "2026-12-25",
       "seconds": 0,
@@ -59,6 +54,11 @@
       "date": "2026-12-30",
       "seconds": 13998.399,
       "text": "3 hrs 53 mins"
+    },
+    {
+      "date": "2026-12-31",
+      "seconds": 0,
+      "text": "0 secs"
     }
   ],
   "heatmap": [
@@ -1285,6 +1285,10 @@
     {
       "date": "2026-12-30",
       "seconds": 13998.399
+    },
+    {
+      "date": "2026-12-31",
+      "seconds": 0
     }
   ],
   "languages": [
@@ -3993,6 +3997,7 @@
       "SQL": 504.915,
       "Git Config": 135.824,
       "TypeScript": 101.897
-    }
+    },
+    "2026-12-31": {}
   }
 }
