@@ -242,10 +242,10 @@
   "userContestRanking": {
     "attendedContestsCount": 10,
     "rating": 2068.047,
-    "globalRanking": 16003,
-    "localRanking": 4810,
-    "globalTotalParticipants": 908839,
-    "localTotalParticipants": 155760,
+    "globalRanking": 16008,
+    "localRanking": 4806,
+    "globalTotalParticipants": 910354,
+    "localTotalParticipants": 155785,
     "topPercentage": 3.06
   },
   "userContestRankingHistory": [
