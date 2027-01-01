@@ -1,7 +1,7 @@
 {
-  "lastUpdate": "2026-12-31T23:10:39.252Z",
-  "total": "136 hrs 28 mins",
-  "daily_average": "3 hrs 36 mins",
+  "lastUpdate": "2027-01-01T05:29:34.008Z",
+  "total": "136 hrs 12 mins",
+  "daily_average": "3 hrs 43 mins",
   "stats": {
     "last_7_days": {
       "total_seconds": 63099.189,
@@ -9,9 +9,9 @@
       "days_active": 4
     },
     "last_30_days": {
-      "total_seconds": 351244.223,
-      "total_text": "97h 34m",
-      "days_active": 22
+      "total_seconds": 328054.588,
+      "total_text": "91h 7m",
+      "days_active": 21
     },
     "last_365_days": {
       "total_seconds": 5033891.112000001,
@@ -25,11 +25,6 @@
     }
   },
   "weekly": [
-    {
-      "date": "2026-12-25",
-      "seconds": 0,
-      "text": "0 secs"
-    },
     {
       "date": "2026-12-26",
       "seconds": 0,
@@ -57,6 +52,11 @@
     },
     {
       "date": "2026-12-31",
+      "seconds": 0,
+      "text": "0 secs"
+    },
+    {
+      "date": "2027-01-01",
       "seconds": 0,
       "text": "0 secs"
     }
@@ -1288,6 +1288,10 @@
     },
     {
       "date": "2026-12-31",
+      "seconds": 0
+    },
+    {
+      "date": "2027-01-01",
       "seconds": 0
     }
   ],
@@ -3998,6 +4002,7 @@
       "Git Config": 135.824,
       "TypeScript": 101.897
     },
-    "2026-12-31": {}
+    "2026-12-31": {},
+    "2027-01-01": {}
   }
 }
